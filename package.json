@@ -1,0 +1,23 @@
+{
+  "name": "@somevibe/human-manual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build --base=./"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6",
+    "vite": "^8"
+  }
+}

@@ -1,0 +1,38 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+const p=await browser.newPage({viewport:{width:320,height:720}})
+p.setDefaultTimeout(3000)
+p.on('pageerror',console.error)
+await p.goto('http://localhost:5173')
+const click=t=>p.getByText(t,{exact:true}).click()
+const check=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+await p.waitForSelector('.primary')
+await check()
+await p.screenshot({path:'/tmp/manual.png'})
+await click('开始装订')
+for(let i=0;i<14;i++){
+await p.locator('.option').first().click()
+await p.waitForTimeout(280)
+await check()
+if(i===3)await p.reload()
+}
+await p.fill('input','小满🌺')
+await click('上一题')
+await p.locator('.option').last().click()
+await click('打印我的手册')
+await p.waitForSelector('section')
+await check()
+assert.match(await p.innerText('article'),/0110/)
+await click('保存分享卡')
+const src=()=>p.locator('dialog img').getAttribute('src')
+const a=await src()
+await p.check('[type=checkbox]')
+await p.waitForTimeout(180)
+assert.notEqual(a,await src())
+assert.equal(await p.locator('dialog img').evaluate(e=>e.naturalWidth),1080)
+await p.setViewportSize({width:1280,height:800})
+await check()
+console.log('OK')
+}finally{await browser.close()}
